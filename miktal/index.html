@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مِكْتَل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=Reem+Kufi:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#menu" data-t="skip"></a>
+  <header class="header wrap">
+    <a class="brand" href="#home"><img src="img/logo.svg" width="48" height="48" alt=""><span data-brand="name"></span></a>
+    <nav><a href="#menu" data-t="menu"></a><a href="#roast" data-t="roast"></a></nav>
+    <div class="header-actions"><button id="language" type="button"></button><button id="cart-open" class="cart-open" type="button"><span data-t="cart"></span> <span id="count">0</span></button></div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <img class="hero-image" src="img/hero.webp" width="1500" height="1000" loading="lazy" data-alt="heroAlt" alt="">
+      <div class="hero-inner wrap"><div class="hero-copy"><span class="demo" data-brand="note"></span><p data-brand="kind"></p><h1 data-brand="tag"></h1><a class="button light" href="#menu" data-t="browse"></a></div></div>
+      <div class="weave" aria-hidden="true"></div>
+    </section>
+    <section id="roast" class="roast wrap">
+      <div class="roast-photo"><img src="img/roast.webp" width="900" height="600" loading="lazy" data-alt="roastAlt" alt=""></div>
+      <div class="roast-copy"><span class="diamond" aria-hidden="true">◇</span><h2 data-t="roast"></h2><p data-t="roastCopy"></p><a href="#menu" class="text-link" data-t="discover"></a></div>
+    </section>
+    <section id="menu" class="menu wrap"><div class="section-top"><h2 data-t="menu"></h2><p data-t="menuIntro"></p></div><div id="filters" class="filters" role="group"></div><div id="products" class="products"></div></section>
+  </main>
+  <footer><div class="weave" aria-hidden="true"></div><div class="wrap footer-content"><div><a class="brand" href="#home"><img src="img/logo.svg" width="48" height="48" alt=""><span data-brand="name"></span></a><p data-brand="kind"></p></div><div><p class="demo" data-brand="note"></p><a class="studio button light" target="_blank" rel="noopener" data-t="studio"></a></div><p class="credit" data-t="credit"></p></div></footer>
+  <dialog id="cart" class="drawer" aria-labelledby="cart-title"><div class="drawer-head"><h2 id="cart-title" data-t="cart"></h2><button type="button" data-close="cart" data-label="close">×</button></div><div id="cart-items"></div><div class="cart-bottom"><button id="clear" class="text-link" type="button" data-t="clear"></button><div class="total"><span data-t="total"></span><strong id="total"></strong></div><button id="order" class="button" type="button" data-t="send"></button><p class="small" data-t="previewHint"></p></div></dialog>
+  <dialog id="preview" class="preview" aria-labelledby="preview-title"><div class="drawer-head"><h2 id="preview-title" data-t="preview"></h2><button type="button" data-close="preview" data-label="close">×</button></div><p data-t="demoExplain"></p><pre id="message" class="chat" tabindex="0"></pre><button id="copy" class="button" type="button" data-t="copy"></button><p id="copy-status" role="status"></p><a class="studio text-link" target="_blank" rel="noopener" data-t="studio"></a></dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>

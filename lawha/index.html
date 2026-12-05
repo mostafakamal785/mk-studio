@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miktal · Sales dashboard (fictional demo)</title>
+<meta name="description" content="Fictional brand, portfolio demo: an interactive bilingual sales dashboard.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&family=Reem+Kufi:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <img src="logo.svg" alt="" width="46" height="46">
+      <div>
+        <span class="name" data-t="brand"></span>
+        <h1 data-t="title"></h1>
+      </div>
+    </div>
+    <div class="top-side">
+      <span class="demo" data-t="demo"></span>
+      <button type="button" id="lang"></button>
+    </div>
+  </div>
+  <div class="weave" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <form class="filters" id="filters" onsubmit="return false">
+    <fieldset class="period">
+      <legend data-t="period"></legend>
+      <div class="chips" id="presets">
+        <button type="button" data-preset="30"></button>
+        <button type="button" data-preset="90"></button>
+        <button type="button" data-preset="183"></button>
+        <button type="button" data-preset="365"></button>
+      </div>
+    </fieldset>
+    <label><span data-t="from"></span><input type="date" id="from"></label>
+    <label><span data-t="to"></span><input type="date" id="to"></label>
+    <label><span data-t="branch"></span><select id="branch"></select></label>
+    <label class="wide"><span data-t="product"></span><select id="product"></select></label>
+    <button type="button" class="reset" id="reset" data-t="reset"></button>
+  </form>
+
+  <p class="scope" id="scope" aria-live="polite"></p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <p class="empty" id="empty" hidden data-t="empty"></p>
+
+  <div class="grid" id="charts">
+    <section class="card span2">
+      <header><h2 data-t="trend"></h2><p class="sub" id="trend-sub"></p></header>
+      <div class="plot" id="trend"></div>
+      <details><summary data-t="table"></summary><div class="table" id="trend-table"></div></details>
+    </section>
+    <section class="card">
+      <header><h2 data-t="byProduct"></h2><p class="sub" data-t="byProductSub"></p></header>
+      <div id="products"></div>
+    </section>
+    <section class="card">
+      <header><h2 data-t="byBranch"></h2><p class="sub" data-t="byBranchSub"></p></header>
+      <div id="branches"></div>
+      <header class="second"><h2 data-t="weekday"></h2><p class="sub" data-t="weekdaySub"></p></header>
+      <div class="plot" id="weekday"></div>
+      <details><summary data-t="table"></summary><div class="table" id="weekday-table"></div></details>
+    </section>
+    <section class="card span2">
+      <header><h2 data-t="mix"></h2><p class="sub" id="mix-sub"></p></header>
+      <ul class="legend" id="legend"></ul>
+      <div class="plot" id="mix"></div>
+      <details><summary data-t="table"></summary><div class="table" id="mix-table"></div></details>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p data-t="foot"></p>
+  <p><a href="data/miktal_sales.csv" download data-t="csv"></a></p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<noscript><p style="padding:24px">This demo dashboard needs JavaScript. Fictional brand, portfolio demo.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
