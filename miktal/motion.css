@@ -1,0 +1,67 @@
+/* الحركة كلها هنا. من يطلب تقليل الحركة في جهازه لا يرى شيئًا منها. */
+.float-cart{position:fixed;inset-block-end:18px;inset-inline-start:50%;z-index:5;display:flex;align-items:center;gap:14px;background:var(--nawa);color:var(--flour);border-radius:60px;padding:13px 24px;font-weight:700;box-shadow:0 14px 34px rgba(46,26,16,.38);translate:-50% 160%;opacity:0;visibility:hidden;white-space:nowrap}
+html[dir=rtl] .float-cart{translate:50% 160%}
+.float-cart b{background:var(--amber);color:var(--nawa);min-width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px}
+html .float-cart.show{translate:-50% 0;opacity:1;visibility:visible}
+html[dir=rtl] .float-cart.show{translate:50% 0}
+
+@media (prefers-reduced-motion:no-preference){
+.float-cart{transition:translate .45s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility .45s}
+
+/* الواجهة: الصورة تقترب وتبتعد، والنص يدخل سطرًا بعد سطر */
+.hero-image{animation:breathe 18s ease-in-out infinite alternate;transform-origin:70% 60%}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.14)}}
+.hero-copy>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero-copy>:nth-child(2){animation-delay:.12s}.hero-copy>:nth-child(3){animation-delay:.26s}.hero-copy>:nth-child(4){animation-delay:.46s}
+@keyframes rise{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+.ember{position:absolute;inset-block-end:-10px;width:7px;height:7px;border-radius:50%;background:#ffb257;box-shadow:0 0 12px 4px rgba(255,150,50,.55);opacity:0;z-index:-1;pointer-events:none;animation:ember linear infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0) scale(1)}15%{opacity:.95}60%{opacity:.5}100%{opacity:0;transform:translate(var(--drift),-460px) scale(.3)}}
+
+.weave{animation:weave 9s linear infinite}
+@keyframes weave{to{background-position:84px 0}}
+
+/* بخار فوق مقلاة التحميص */
+.steam{position:absolute;inset-block-end:38%;width:70px;height:130px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,246,232,.42),transparent);filter:blur(9px);opacity:0;pointer-events:none;animation:steam 5.5s ease-in infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(30px) scale(.6)}35%{opacity:.8}100%{opacity:0;transform:translate(22px,-130px) scale(1.7)}}
+.roast-photo img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* الظهور مع التمرير */
+.reveal{opacity:0;transform:translateY(46px) scale(.96)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.9,.25,1.15) var(--d,0s)}
+.reveal.in.done{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.product.reveal .product-image img{transform:scale(1.22)}
+.product.reveal.in .product-image img{transform:scale(1);transition:transform 1.3s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.product.reveal.in.done .product-image img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+
+/* الأزرار: تكبر عند المرور وتنضغط عند اللمس */
+.button,.add,.filters button,.stepper button,.cart-open,#language{transition:transform .22s cubic-bezier(.2,1.5,.4,1),background-color .25s,color .25s,border-color .25s}
+.button:active,.add:active,.filters button:active,.stepper button:active,.cart-open:active{transform:scale(.92)}
+.hero-copy .button{position:relative;overflow:hidden}
+.hero-copy .button:after{content:'';position:absolute;inset-block:-20%;left:-60%;width:36%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(201,131,50,.55),transparent);animation:shine 3.6s ease-in-out 1.6s infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:140%}}
+#count.bump,.float-cart b.bump{animation:bump .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.55);background:var(--amber)}}
+.stepper{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8)}}
+
+.drawer[open]{animation:slide-ltr .42s cubic-bezier(.2,.9,.2,1)}
+html[dir=rtl] .drawer[open]{animation-name:slide-rtl}
+@keyframes slide-ltr{from{transform:translateX(100%)}}
+@keyframes slide-rtl{from{transform:translateX(-100%)}}
+.preview[open]{animation:zoom .36s cubic-bezier(.2,1.3,.35,1)}
+@keyframes zoom{from{transform:scale(.86);opacity:0}}
+.cart-line{animation:rise .35s ease both}
+
+.fly{position:fixed;z-index:20;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 24px rgba(46,26,16,.35)}
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.product.reveal.in.done:hover,.product:not(.reveal):hover{transform:translateY(-10px)}
+.product-image{transition:box-shadow .35s,border-radius .35s}
+.product:hover .product-image{box-shadow:0 22px 40px rgba(46,26,16,.25);border-radius:22px}
+.product:hover .product-image img{transform:scale(1.1)}
+.button:hover,.add:hover,.filters button:hover,.cart-open:hover{transform:translateY(-2px) scale(1.04)}
+.roast-photo:hover img{transform:scale(1.08)}
+.brand img{transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.brand:hover img{transform:rotate(-12deg) scale(1.15)}
+}
