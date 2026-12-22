@@ -121,7 +121,7 @@ main:focus{outline:none}
 .hero{padding-block:54px 40px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero .wrap>*{min-width:0}
-.hero h1,.lead,.card b,.card small,.site h3,.site p,.tool h3,.tool p,.row h3,.row p,.lb-top b,.lb-top small{overflow-wrap:anywhere}
+.hero h1,.lead,.card b,.card small,.site h3,.site p,.svc h3,.svc p,.lb-top b,.lb-top small{overflow-wrap:anywhere}
 .kicker{display:inline-block;color:var(--fox-ink);font:700 15px/1 var(--body);background:var(--fox-wash);padding:8px 14px;border-radius:999px;margin-bottom:20px}
 .hero h1{margin:0 0 18px;font:700 clamp(32px,4.6vw,60px)/1.2 var(--display);text-wrap:balance}
 .hero h1 u{text-decoration:none;color:var(--mute)}
@@ -244,28 +244,23 @@ main section{padding-top:52px;scroll-margin-top:140px}
 .site .btn{padding:9px 16px;font-size:14px}
 .soon{display:inline-block;font-size:13px;font-weight:700;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:6px 14px}
 
-.rows{border-top:1.5px solid var(--ink)}
-.row{display:grid;grid-template-columns:64px 1fr 2fr auto;gap:8px 20px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--line);text-decoration:none}
-.row .n{font:700 22px/1 var(--display);color:var(--mute);font-variant-numeric:tabular-nums}
-.row h3{margin:0;font:700 22px/1.35 var(--display)}
-.row p{margin:0;color:var(--mute);font-size:15px}
-.row .go{font-weight:700;white-space:nowrap}
-a.row:hover h3{text-decoration:underline;text-underline-offset:6px}
-.fmt{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:8px}
-.fmt h3{margin:0;font:700 20px/1.4 var(--display)}
-.fmt p{margin:0;color:var(--mute);max-width:75ch;font-size:15px}
-.fmt ul{margin:2px 0 0;padding-inline-start:20px;font-size:15px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.tool.star{border-color:var(--fox);box-shadow:0 0 0 1px var(--fox) inset}
-.tool h3{margin:0;font:700 19px/1.4 var(--display)}
-.tool p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
-.tool ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tool li{direction:ltr;unicode-bidi:isolate;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
-.ask{align-self:flex-start;font-size:14px;font-weight:700;color:var(--fox-ink);text-underline-offset:4px;padding-block:8px}
-.fmt .ask{justify-self:start}
+.svcs{border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-items:start}
+.svc{border-bottom:1px solid var(--line);min-width:0}
+.svc summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;list-style:none}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";margin-inline-start:auto;font:700 24px/1 var(--body);color:var(--fox-ink)}
+.svc[open] summary::after{content:"−"}
+.svc h3{margin:0;font:700 19px/1.4 var(--display)}
+.svc .tag{font-size:12px;font-weight:700;color:var(--fox-ink);background:var(--fox-wash);padding:3px 9px;border-radius:999px}
+.svc-b{display:grid;gap:10px;padding-bottom:18px}
+.svc-b p{margin:0;color:var(--mute);font-size:14.5px}
+.svc-b .pts{margin:0;padding-inline-start:20px;font-size:14.5px}
+.svc-b .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{direction:ltr;unicode-bidi:isolate;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.svc-a{display:flex;flex-wrap:wrap;gap:20px}
+.ask{font-size:14px;font-weight:700;color:var(--fox-ink);text-underline-offset:4px;padding-block:8px}
+.contact{scroll-margin-top:80px}
 .contact .fine{margin-top:10px;font-size:14px;opacity:.85}
-.tool .tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--fox-ink);background:var(--fox-wash);padding:3px 9px;border-radius:999px}
 
 .contact{margin-top:64px;border-radius:24px;background:var(--fox);color:#1a0c02;padding:clamp(34px,6vw,70px) clamp(20px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
 .contact h2{margin:0 0 10px;font:700 clamp(32px,5vw,58px)/1.15 var(--display);text-wrap:balance}
@@ -347,13 +342,31 @@ dialog::backdrop{background:#000e}
   .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
   .tile .lbl{inset-inline:8px;bottom:8px;padding:5px 9px}.tile .lbl b{font-size:13px}.tile .lbl small{font-size:11px}
   .tile.fit img,.tile.fitv img{inset:8px 8px 54px;width:calc(100% - 16px);height:calc(100% - 62px)}
-  .row{grid-template-columns:40px 1fr}.row p{grid-column:2}.row .go{display:none}
+  .svcs{grid-template-columns:1fr}
   .contact{grid-template-columns:1fr}
   .stats{display:grid;grid-template-columns:repeat(4,1fr)}
   .stats li{padding:12px 6px;margin:0}
   .stats li:first-child{padding-inline-start:0}
   .stats strong{font-size:26px}
   .stats span{font-size:12px;line-height:1.4;display:block}
+}
+.showall{display:flex;margin:22px auto 0}
+/* أربعة أعمال في صف واحد على الحاسوب، واثنان على الشاشة المتوسطة: لا يبقى عمل وحيد */
+@media (min-width:1001px){.grid:not(.tall),.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:641px) and (max-width:1000px){.grid:not(.tall),.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* الجوال: عملان في الصف حتى لا تطول الصفحة */
+@media (max-width:640px){
+  .grid,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+  .card b{font-size:14px;margin-top:8px}
+  .card small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
+  .meta{bottom:6px;inset-inline:6px auto;max-width:calc(100% - 12px);font-size:10.5px;padding:1px 7px}
+  .pl{width:28px;height:28px;top:6px;inset-inline-end:6px}
+  .dots{bottom:28px}
+  .site .bd{padding:10px 10px 12px;gap:6px}
+  .site h3{font-size:14px}
+  .site p{font-size:12px;-webkit-line-clamp:3}
+  .site .tech{display:none}
+  .site .btn,.soon{padding:8px 10px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -363,14 +376,14 @@ dialog::backdrop{background:#000e}
 <noscript><p class="ns">لعرض المعاينات التفاعلية فعّل JavaScript، أو <a href="https://wa.me/201147320608">راسلني على واتساب</a> لتوضيح طلبك.</p></noscript>
 <header class="top"><div class="wrap">
   <a href="#" aria-label="M.K Studio"><img class="lg lg-l" src="assets/logo_light.svg" alt="M.K Studio" width="52" height="40"><img class="lg lg-d" src="assets/logo_inverse.svg" alt="" width="52" height="40"></a>
-  <nav aria-label="الصفحة"><a href="#picks" data-go="">أبرز الأعمال</a><a href="#works" data-go="الكل">كل الأعمال</a><a href="#sites" data-go="مواقع وتطبيقات">مواقع وتطبيقات</a><a href="#services" data-go="">الخدمات</a><a href="#tools" data-go="">البرامج</a><a href="#contact" data-go="">تواصل</a></nav>
+  <nav aria-label="الصفحة"><a href="#picks" data-go="">أبرز الأعمال</a><a href="#works" data-go="الكل">كل الأعمال</a><a href="#sites" data-go="مواقع وتطبيقات">مواقع وتطبيقات</a><a href="#services" data-go="">الخدمات</a><a href="#contact" data-go="">تواصل</a></nav>
   <div class="tools">
     <button class="theme" id="theme" type="button" aria-label="تبديل الوضع الداكن والفاتح" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="btn" href="https://wa.me/201147320608" target="_blank" rel="noopener">واتساب</a>
     <button class="menu" id="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg class="b" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </div>
-<div class="mnav" id="mnav" hidden><a href="#picks" data-go="">أبرز الأعمال</a><a href="#works" data-go="الكل">كل الأعمال</a><a href="#sites" data-go="مواقع وتطبيقات">مواقع وتطبيقات</a><a href="#services" data-go="">الخدمات</a><a href="#tools" data-go="">البرامج</a><a href="#contact" data-go="">تواصل</a><a class="btn" href="https://wa.me/201147320608" target="_blank" rel="noopener">واتساب</a></div></header>
+<div class="mnav" id="mnav" hidden><a href="#picks" data-go="">أبرز الأعمال</a><a href="#works" data-go="الكل">كل الأعمال</a><a href="#sites" data-go="مواقع وتطبيقات">مواقع وتطبيقات</a><a href="#services" data-go="">الخدمات</a><a href="#contact" data-go="">تواصل</a><a class="btn" href="https://wa.me/201147320608" target="_blank" rel="noopener">واتساب</a></div></header>
 
 <section class="hero"><div class="wrap">
   <div>
@@ -384,28 +397,29 @@ dialog::backdrop{background:#000e}
 
 <div class="wrap blk" id="picks"><div class="blk-h"><h2>أبرز الأعمال</h2></div><div class="bento"><button class="tile b fit" style="--fb:url('works/g1/p1-320.webp')" data-open="g1"><img src="works/g1/p1.webp" srcset="works/g1/p1-320.webp 320w, works/g1/p1-640.webp 640w, works/g1/p1.webp 1300w" sizes="(max-width:860px) 100vw, 600px" width="1300" height="1837" alt="" loading="lazy" decoding="async"><span class="lbl"><small>مجلات</small><b>مجلة سدرة</b></span></button><button class="tile w fitv" style="--fb:url('posters/v01-320.webp')" data-open="v01"><img src="posters/v01.webp" srcset="posters/v01-320.webp 320w, posters/v01.webp 640w" sizes="(max-width:860px) 100vw, 600px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="tp"><span class="playdot"></span></span><span class="lbl"><small>حكايات من تراثنا · لمحة</small><b>سالفة من زمان</b></span></button><button class="tile h" data-open="g5"><img src="works/g5/p1.webp" srcset="works/g5/p1-320.webp 320w, works/g5/p1-640.webp 640w, works/g5/p1.webp 1000w" sizes="(max-width:860px) 50vw, 300px" width="1000" height="3061" alt="" loading="lazy" decoding="async"><span class="lbl"><small>إنفوجرافيك · طويل، اضغط لعرضه كاملًا</small><b>قبل 125 ألف سنة</b></span></button><button class="tile  fit" style="--fb:url('works/g15/p1-320.webp')" data-open="g15"><img src="works/g15/p1.webp" srcset="works/g15/p1-320.webp 320w, works/g15/p1-640.webp 640w, works/g15/p1.webp 1500w" sizes="(max-width:860px) 50vw, 300px" width="1500" height="1500" alt="" loading="lazy" decoding="async"><span class="lbl"><small>هويات بصرية</small><b>هوية مدار</b></span></button><button class="tile  fitv" style="--fb:url('posters/t1-320.webp')" data-open="t1"><img src="posters/t1.webp" srcset="posters/t1-320.webp 320w, posters/t1.webp 640w" sizes="(max-width:860px) 50vw, 300px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="tp"><span class="playdot"></span></span><span class="lbl"><small>فيديو تعليمي · لمحة</small><b>علامات الترقيم</b></span></button><button class="tile  fit" style="--fb:url('works/g22/p1-320.webp')" data-open="g22"><img src="works/g22/p1.webp" srcset="works/g22/p1-320.webp 320w, works/g22/p1-640.webp 640w, works/g22/p1.webp 1400w" sizes="(max-width:860px) 50vw, 300px" width="1400" height="788" alt="" loading="lazy" decoding="async"><span class="lbl"><small>عروض تقديمية</small><b>دلّة: محمصة قهوة</b></span></button><button class="tile  fitv" style="--fb:url('posters/v03-320.webp')" data-open="v03"><img src="posters/v03.webp" srcset="posters/v03-320.webp 320w, posters/v03.webp 640w" sizes="(max-width:860px) 50vw, 300px" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="tp"><span class="playdot"></span></span><span class="lbl"><small>حكايات من تراثنا · لمحة</small><b>حكاية من البحر</b></span></button></div></div>
 
+<div class="wrap">
+  <section class="blk" id="services">
+    <div class="blk-h" id="tools"><h2>الخدمات</h2><p>اضغط على أي خدمة لتفاصيلها وبرامجها. أنجزت بهذه البرامج أعمالًا فعلية لعملاء وطلاب، وأغلبها خاص بأصحابه فلا يُعرض، ويمكنني شرح أي منها عند الطلب.</p></div>
+    <div class="svcs">
+    <details class="svc"><summary><h3>فيديو بالذكاء الاصطناعي</h3></summary><div class="svc-b"><p>مسلسلات كرتونية وأفلام قصيرة وبودكاست مصوّر وفيديو تعليمي، بشخصيات وأصوات وموسيقى، تجمع التصميم والتوليد بالذكاء الاصطناعي والمونتاج.</p><ul class="tags"><li>AI Video</li></ul><div class="svc-a"><a class="ask" href="#works" data-go="فيديو">شاهد الأعمال ←</a><a class="ask" data-wa-service="فيديو">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc"><summary><h3>تصميم وهويات</h3></summary><div class="svc-b"><p>مجلات وإنفوجرافيك وملصقات، وشعار وتطبيقاته من أدوات مكتبية وعبوات.</p><ul class="tags"><li>Canva</li><li>CorelDRAW</li><li>Photoshop</li></ul><div class="svc-a"><a class="ask" href="#works" data-go="تصميم">شاهد الأعمال ←</a><a class="ask" data-wa-service="تصميم">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc"><summary><h3>عروض وتحليل بيانات</h3></summary><div class="svc-b"><p>عروض تقديمية بتصميم متكامل، وتحليل استبانات واختبار فرضيات، وجداول ورسوم جاهزة لفصل النتائج، ولوحات Power BI تحوّل الأرقام إلى قرار، وقواعد بيانات صغيرة.</p><ul class="tags"><li>SPSS</li><li>Excel</li><li>Power BI</li><li>Access</li></ul><div class="svc-a"><a class="ask" href="#works" data-go="عروض وبيانات">شاهد الأعمال ←</a><a class="ask" data-wa-service="تحليل بيانات وإحصاء">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc"><summary><h3>مواقع وتطبيقات ويب</h3></summary><div class="svc-b"><p>مواقع وتطبيقات كاملة من الواجهة إلى الخادم وقاعدة البيانات، بنيت أغلبها بيدي: واجهات برمجية تُختبر آليًا قبل النشر، ومواقع بـ PHP، وتطبيقات MERN وMEAN تعمل على الجوال والحاسوب.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>React</li><li>Angular</li><li>Jest</li><li>Postman</li></ul><div class="svc-a"><a class="ask" href="#works" data-go="مواقع وتطبيقات">شاهد الأعمال ←</a><a class="ask" data-wa-service="موقع أو تطبيق ويب">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc"><summary><h3>المستندات وتنسيق الملفات</h3></summary><div class="svc-b"><p>أبحاث وتقارير وعروض بالعربية والإنجليزية. أنسّق ملفات Word وPowerPoint وPDF وأرتّبها على دليل الجهة أو الجامعة، وفي التنسيق يبقى المحتوى كما هو.</p><ul class="pts"><li>خطوط وعناوين وفقرات موحّدة، واتجاه صحيح للعربية والإنجليزية</li><li>جداول وأشكال وصور بترقيم وعناوين ثابتة</li><li>فهرس وأغلفة وأرقام صفحات وقوائم المراجع</li><li>إصلاح الملفات التي تتبعثر أو تتغيّر عند فتحها على جهاز آخر</li></ul><p>أعمال العملاء في هذا المجال لا تُعرض حفاظًا على خصوصيتهم.</p><ul class="tags"><li>Word</li><li>PowerPoint</li><li>PDF</li></ul><div class="svc-a"><a class="ask" data-wa-service="تنسيق ملفات Word وPowerPoint">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc star"><summary><h3>الأدلة الجنائية الرقمية</h3><span class="tag">من أقوى أعمالي</span></summary><div class="svc-b"><p>ثلاث قضايا تحليل جنائي في Autopsy، أكبرها صورة قرص كاملة بحجم 7 جيجابايت حُلّلت حتى التقرير النهائي وسلسلة حفظ الأدلة. ومعها مختبرات في اختبار أمن تطبيقات الويب.</p><ul class="tags"><li>Autopsy</li><li>Burp Suite</li><li>Kali Linux</li></ul><div class="svc-a"><a class="ask" data-wa-service="تحليل جنائي رقمي باستخدام Autopsy">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc"><summary><h3>البرمجة</h3></summary><div class="svc-b"><p>برامج وواجبات بعدة لغات تُشغَّل وتُختبر قبل التسليم، ولعبة تعليمية في Scratch، وأتمتة بناء الملفات بـ Python.</p><ul class="tags"><li>Java</li><li>C#</li><li>Python</li><li>Scratch</li></ul><div class="svc-a"><a class="ask" data-wa-service="برمجة">اسأل عن هذه الخدمة</a></div></div></details>
+    <details class="svc"><summary><h3>الشبكات</h3></summary><div class="svc-b"><p>تصميم شبكات وإعداد أجهزة Cisco ومحاكاتها، مع لقطات الإعداد والتحقق من الاتصال.</p><ul class="tags"><li>Cisco Packet Tracer</li></ul><div class="svc-a"><a class="ask" data-wa-service="مختبر شبكات">اسأل عن هذه الخدمة</a></div></div></details>
+    </div>
+  </section>
+</div>
+
+<div id="gallery">
 <nav class="chips" id="works" aria-label="الأقسام"><div class="wrap" id="chips"></div></nav>
 <p class="sr" id="flt" role="status" aria-live="polite"></p>
 <main class="wrap" id="main" tabindex="-1"></main>
+</div>
 
 <div class="wrap">
-  <section class="blk" id="services">
-    <div class="blk-h"><h2>الخدمات</h2><p>خمسة مسارات، وكل مسار يبدأ من فكرتك وينتهي بملف أو موقع جاهز للنشر أو العرض.</p></div>
-    <div class="rows" id="svcs"><a class="row" href="#works" data-go="فيديو"><span class="n">01</span><h3>فيديو بالذكاء الاصطناعي</h3><p>مسلسلات كرتونية وأفلام قصيرة وبودكاست مصوّر وفيديو تعليمي، بشخصيات وأصوات وموسيقى.</p><span class="go">شاهد الأعمال ←</span></a><a class="row" href="#works" data-go="تصميم"><span class="n">02</span><h3>تصميم وهويات</h3><p>مجلات وإنفوجرافيك وملصقات، وشعار وتطبيقاته من أدوات مكتبية وعبوات.</p><span class="go">شاهد الأعمال ←</span></a><a class="row" href="#works" data-go="عروض وبيانات"><span class="n">03</span><h3>عروض وتحليل بيانات</h3><p>عروض تقديمية بتصميم متكامل، ولوحات Power BI تحوّل الأرقام إلى قرار.</p><span class="go">شاهد الأعمال ←</span></a><a class="row" href="#works" data-go="مواقع وتطبيقات"><span class="n">04</span><h3>مواقع وتطبيقات ويب</h3><p>منصات وأدوات تعمل في المتصفح، من واجهة عربية واضحة إلى منطق وقاعدة بيانات.</p><span class="go">شاهد الأعمال ←</span></a><a class="row" href="#contact"><span class="n">05</span><h3>تنسيق الملفات</h3><p>ملفات Word وPowerPoint وPDF مرتّبة على دليل الجهة أو الجامعة.</p><span class="go">اطلب تنسيقًا ←</span></a></div>
-    <div class="fmt"><h3>تنسيق الملفات وتحسينها</h3><p>أنسّق ملفات Word وPowerPoint وPDF وأرتّبها على دليل الجهة أو الجامعة. المحتوى كما هو، والتنسيق هو ما يتغيّر.</p><ul><li>خطوط وعناوين وفقرات موحّدة، واتجاه صحيح للعربية والإنجليزية</li><li>جداول وأشكال وصور بترقيم وعناوين ثابتة</li><li>فهرس وأغلفة وأرقام صفحات وقوائم المراجع</li><li>إصلاح الملفات التي تتبعثر أو تتغيّر عند فتحها على جهاز آخر</li></ul><p>أعمال العملاء في هذا المجال لا تُعرض حفاظًا على خصوصيتهم.</p><a class="ask" data-wa-service="تنسيق ملفات Word وPowerPoint">اسأل عن هذه الخدمة</a></div>
-  </section>
-  <section class="blk" id="tools">
-    <div class="blk-h"><h2>البرامج والأدوات</h2><p>البرامج التي أنجزت بها أعمالًا فعلية لعملاء وطلاب. أغلب هذه الأعمال خاصة بأصحابها فلا تُعرض، ويمكنني شرح أي منها عند الطلب.</p></div>
-    <div class="tgrid">
-      <div class="tool star"><span class="tag">من أقوى أعمالي</span><h3>الأدلة الجنائية الرقمية</h3><p>ثلاث قضايا تحليل جنائي في Autopsy، أكبرها صورة قرص كاملة بحجم 7 جيجابايت حُلّلت حتى التقرير النهائي وسلسلة حفظ الأدلة. ومعها مختبرات في اختبار أمن تطبيقات الويب.</p><ul><li>Autopsy</li><li>Burp Suite</li><li>Kali Linux</li></ul><a class="ask" data-wa-service="تحليل جنائي رقمي باستخدام Autopsy">اسأل عن هذه الخدمة</a></div>
-      <div class="tool"><h3>تحليل البيانات والإحصاء</h3><p>تحليل استبانات واختبار فرضيات، وجداول ورسوم جاهزة لفصل النتائج، ولوحات بيانات وقواعد بيانات صغيرة.</p><ul><li>SPSS</li><li>Excel</li><li>Power BI</li><li>Access</li></ul><a class="ask" data-wa-service="تحليل بيانات وإحصاء">اسأل عن هذه الخدمة</a></div>
-      <div class="tool"><h3>البرمجة</h3><p>برامج وواجبات بعدة لغات تُشغَّل وتُختبر قبل التسليم، ولعبة تعليمية في Scratch، وأتمتة بناء الملفات بـ Python.</p><ul><li>Java</li><li>C#</li><li>Python</li><li>Scratch</li></ul><a class="ask" data-wa-service="برمجة">اسأل عن هذه الخدمة</a></div>
-      <div class="tool"><h3>الشبكات</h3><p>تصميم شبكات وإعداد أجهزة Cisco ومحاكاتها، مع لقطات الإعداد والتحقق من الاتصال.</p><ul><li>Cisco Packet Tracer</li></ul><a class="ask" data-wa-service="مختبر شبكات">اسأل عن هذه الخدمة</a></div>
-      <div class="tool"><h3>المستندات والعروض</h3><p>أبحاث وتقارير وعروض بالعربية والإنجليزية، منسّقة على دليل الجامعة أو الجهة.</p><ul><li>Word</li><li>PowerPoint</li><li>PDF</li></ul><a class="ask" data-wa-service="تنسيق مستند أو عرض تقديمي">اسأل عن هذه الخدمة</a></div>
-      <div class="tool"><h3>التصميم والفيديو</h3><p>هويات ومجلات وإنفوجرافيك، وأفلام ومسلسلات قصيرة تجمع التصميم والتوليد بالذكاء الاصطناعي والمونتاج.</p><ul><li>Canva</li><li>CorelDRAW</li><li>Photoshop</li><li>AI Video</li></ul><a class="ask" data-wa-service="تصميم أو فيديو">اسأل عن هذه الخدمة</a></div>
-      <div class="tool"><h3>الويب</h3><p>مواقع وتطبيقات كاملة من الواجهة إلى الخادم وقاعدة البيانات، بنيت أغلبها بيدي: واجهات برمجية تُختبر آليًا قبل النشر، ومواقع بـ PHP، وتطبيقات MERN وMEAN تعمل على الجوال والحاسوب.</p><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>React</li><li>Angular</li><li>Jest</li><li>Postman</li></ul><a class="ask" data-wa-service="موقع أو تطبيق ويب">اسأل عن هذه الخدمة</a></div>
-    </div>
-  </section>
   <div class="contact" id="contact">
     <div><h2>لنبدأ عملك</h2><p>اكتب لي ما تحتاجه والموعد المناسب لك على واتساب، وأرد عليك بالتفاصيل والتكلفة.</p><p>أعمل وحدي، فمن أول رسالة إلى استلام الملفات تتحدث معي أنا، بلا وسيط.</p><p class="fine">نتفق على المطلوب وصيغة التسليم والموعد والتكلفة قبل البدء، وملفاتك لا تُعرض في المعرض.</p></div>
     <div class="side"><a class="wa" href="https://wa.me/201147320608" target="_blank" rel="noopener">تواصل عبر واتساب</a><div class="num">+20 1147320608</div></div>
@@ -469,7 +483,7 @@ const imgLab=n=>lab(n,["صورة","صورتان","صور","صورة"]);
 const N=n=>String(n).padStart(2,"0");
 /* صورة بمقاساتها من IMGS (يولّدها make_pages.py): src وsrcset وwidth/height */
 const pic=(rel,sizes,extra=' loading="lazy" decoding="async"')=>{const m=IMGS[rel];if(!m)return `<img src="${rel}" alt=""${extra}>`;const ss=m[2].length?` srcset="${m[2].map(([r,x])=>r+" "+x+"w").join(", ")}, ${rel} ${m[0]}w" sizes="${sizes}"`:"";return `<img src="${rel}"${ss} width="${m[0]}" height="${m[1]}" alt=""${extra}>`};
-const SZ_CARD="(max-width:640px) calc(100vw - 32px), (max-width:1000px) 46vw, 360px";
+const SZ_CARD="(max-width:640px) 46vw, (max-width:1000px) 46vw, 360px";
 const SZ_TALL="(max-width:640px) 46vw, 200px";   // بطاقات القسم الطولي أضيق، فلا داعي لصورة كبيرة
 const groups=[...new Set(WORKS.map(w=>w.group))];
 const catsOf=g=>[...new Set(WORKS.filter(w=>g==="الكل"||w.group===g).map(w=>w.cat))];
@@ -688,7 +702,7 @@ document.querySelectorAll("[data-wa-service]").forEach(a=>{a.href=waFor(a.datase
 /* ===== الهيرو: الفيلم المميز مع هويتين ===== */
 const f=byId(FEATURE), m1=byId("g1"), m2=byId("g15");
 const lamha=w=>w.teaser?`لمحة ${fmt(w.teaser.dur)}`+(w.teaser.full_dur?` من ${fmt(w.teaser.full_dur)}`:""):fmt(w.dur);
-const mini=w=>{const s=srcOf(w)[0],fb=fitBg([s],w,false,4/3);return `<button class="mini${fb?" fit":""}"${fb?` style="--fb:url('${fb}')"`:""} data-open="${w.id}">${pic(s,"(max-width:860px) 46vw, 270px")}<span>${esc(w.title)}</span></button>`};
+const mini=w=>{const s=srcOf(w)[0],fb=fitBg([s],w,false,4/3);return `<button class="mini${fb?" fit":""}"${fb?` style="--fb:url('${fb}')"`:""} data-open="${w.id}">${pic(s,"(max-width:860px) 46vw, 270px",' decoding="async"')}<span>${esc(w.title)}</span></button>`};
 $("#collage").innerHTML=`<button class="fw" data-open="${f.id}" id="fw">${pic(f.poster,"(max-width:860px) calc(100vw - 32px), 560px",' fetchpriority="high" decoding="async"')}<video id="fwv" muted loop playsinline preload="none" aria-hidden="true"></video><span class="tagnew">الفيلم المميز</span><span class="bigplay"><span class="playdot"></span></span><span class="cap"><small>${esc(f.cat)} · ${lamha(f)}</small><b>${esc(f.title)}</b></span></button><button class="fwp" id="fwp" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>إيقاف المعاينة</span></button>`+mini(m1)+mini(m2);
 (function(){
   /* لا تنزيل تلقائي على اللمس أو مع توفير البيانات أو تقليل الحركة: الملصق فقط، والنقر يفتح العارض */
@@ -750,7 +764,7 @@ function card(w,tl){
 }
 function siteCard(s,i){
   const act=s.url?`<a class="btn solid visit" href="${esc(s.url)}" target="_blank" rel="noopener">زيارة الموقع <span aria-hidden="true">↗</span></a>`:`<span class="soon">لقطات من الموقع</span>`;
-  return `<article class="site"><button class="shot" data-site="${i}" aria-label="عرض لقطة ${esc(s.title)}">${pic(s.poster,"(max-width:640px) calc(100vw - 32px), (max-width:1000px) 46vw, 480px")}</button><div class="bd"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><ul class="tech">${s.tech.split("·").map(t=>`<li>${esc(t.trim())}</li>`).join("")}</ul><div class="act">${act}</div></div></article>`;
+  return `<article class="site"><button class="shot" data-site="${i}" aria-label="عرض لقطة ${esc(s.title)}">${pic(s.poster,"(max-width:640px) 46vw, (max-width:1000px) 46vw, 480px")}</button><div class="bd"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><ul class="tech">${s.tech.split("·").map(t=>`<li>${esc(t.trim())}</li>`).join("")}</ul><div class="act">${act}</div></div></article>`;
 }
 function chips(){
   const all=["الكل",...groups,...(SITES.length?[SG]:[])];
@@ -761,9 +775,12 @@ function chips(){
 function applyFilter(c){
   cur=c;
   $("#chips").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===c)));
+  showChip();
   draw();
   $("#flt").textContent="تُعرض الآن: "+c;
 }
+/* التبويب المختار يبقى ظاهرًا في الشريط على الجوال (تمرير أفقي للشريط وحده) */
+function showChip(){const r=$("#chips"),b=r.querySelector('[aria-pressed="true"]');if(!b)return;const a=r.getBoundingClientRect(),x=b.getBoundingClientRect();r.scrollBy({left:x.left+x.width/2-(a.left+a.width/2)})}
 function setFilter(c){applyFilter(c);scrollMain()}
 function scrollMain(){$("#main").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 function goto(c,href){
@@ -771,19 +788,28 @@ function goto(c,href){
   const t=href&&href.length>1?document.querySelector(href):null;
   const el=(c===SG&&$("#sites"))||t||$("#main");el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
 }
+const PER=4;
+const clip=(html,i)=>i<PER?html:html.replace(/^<(button|article) /,"<$1 hidden ");
+const moreBtn=n=>n>PER?`<button class="btn showall" type="button">اعرض الكل (${n})</button>`:"";
+$("#main").addEventListener("click",e=>{
+  const b=e.target.closest(".showall");if(!b)return;
+  const hid=b.parentElement.querySelectorAll(".grid>[hidden],.sgrid>[hidden]");hid.forEach(x=>x.hidden=false);
+  const f=hid[0]&&(hid[0].matches("button")?hid[0]:hid[0].querySelector("button"));if(f)f.focus({preventScroll:true});
+  b.remove();
+});
 function draw(){
   for(const vd of [...live]){pvStop(vd);vd.removeAttribute("src");vd.load()}
   let noted=false,n=0;
   const works=cur===SG?[]:catsOf(cur).map(c=>{
     const ws=WORKS.filter(w=>w.cat===c&&(cur==="الكل"||w.group===cur)), t=ws.filter(tall).length*2>ws.length;   // القسم طولي إن كان أغلبه طوليًا، والعرضي فيه يظهر كاملًا
     let pre="";if(!noted&&ws[0].group==="فيديو"){noted=true;pre=`<p class="vnote">${VNOTE}</p>`}
-    return pre+`<section><div class="sec-h"><span class="no">${N(++n)}</span><h2>${esc(c)}</h2><span class="ct">${count(ws.length)}</span>${SECTIONS[c]?`<p>${SECTIONS[c]}</p>`:""}</div><div class="grid${t?" tall":""}">`+ws.map(w=>card(w,t)).join("")+`</div></section>`;
+    return pre+`<section><div class="sec-h"><span class="no">${N(++n)}</span><h2>${esc(c)}</h2><span class="ct">${count(ws.length)}</span>${SECTIONS[c]?`<p>${SECTIONS[c]}</p>`:""}</div><div class="grid${t?" tall":""}">`+ws.map((w,i)=>clip(card(w,t),i)).join("")+`</div>${moreBtn(ws.length)}</section>`;
   }).join("");
-  const sites=(cur==="الكل"||cur===SG)&&SITES.length?`<section id="sites"><div class="sec-h"><span class="no">↗</span><h2>مواقع وتطبيقات</h2><span class="ct">${SITES.length===1?"موقع واحد":SITES.length===2?"موقعان":SITES.length<11?SITES.length+" مواقع":SITES.length+" موقعًا"}</span><p>مواقع وتطبيقات ويب بنيتها من الواجهة إلى المنطق، وكل بطاقة تعرض لقطة وتقنياتها. وهذا المعرض الذي تتصفحه صممته وبرمجته بنفسي أيضًا.</p></div><div class="sgrid">${SITES.map(siteCard).join("")}</div></section>`:"";
+  const sites=(cur==="الكل"||cur===SG)&&SITES.length?`<section id="sites"><div class="sec-h"><span class="no">↗</span><h2>مواقع وتطبيقات</h2><span class="ct">${SITES.length===1?"موقع واحد":SITES.length===2?"موقعان":SITES.length<11?SITES.length+" مواقع":SITES.length+" موقعًا"}</span><p>مواقع وتطبيقات ويب بنيتها من الواجهة إلى المنطق، وكل بطاقة تعرض لقطة وتقنياتها. وهذا المعرض الذي تتصفحه صممته وبرمجته بنفسي أيضًا.</p></div><div class="sgrid">${SITES.map((x,i)=>clip(siteCard(x,i),i)).join("")}</div>${moreBtn(SITES.length)}</section>`:"";
   $("#main").innerHTML=works+sites;
   wirePreview($("#main"));wireStrips($("#main"));
 }
-(()=>{const b=$("#totop");const f=()=>{b.hidden=scrollY<innerHeight*1.5};addEventListener("scroll",f,{passive:true});f();b.onclick=()=>{scrollTo({top:0,behavior:reduce?"auto":"smooth"})}})();
+(()=>{const b=$("#totop");const g=$("#gallery"),c=$(".chips");const f=()=>{b.hidden=scrollY<innerHeight*1.5;c.style.visibility=g.getBoundingClientRect().bottom<220?"hidden":""};addEventListener("scroll",f,{passive:true});f();b.onclick=()=>{scrollTo({top:0,behavior:reduce?"auto":"smooth"})}})();
 chips();draw();openHash(true);addEventListener("hashchange",()=>openHash());
 </script>
 
